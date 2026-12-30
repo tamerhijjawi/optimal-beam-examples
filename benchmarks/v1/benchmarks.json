@@ -1,0 +1,3315 @@
+{
+  "doi": "https://doi.org/10.5281/zenodo.25813979",
+  "title": "Linear elastic 2D structural analysis benchmarks: 16 bar, beam, truss and frame models with 142 reference checks",
+  "version": "1.0.0",
+  "creator": "Tamer Hijjawi (Optimal Beam)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "verification": "https://optimalbeam.com/verification/",
+  "run_date_utc": "2026-12-30",
+  "units": {
+    "length": "m",
+    "E": "GPa",
+    "A": "mm²",
+    "I": "mm⁴",
+    "force": "kN",
+    "moment": "kN m",
+    "line_load": "kN/m",
+    "output": "See unit per check"
+  },
+  "cases": [
+    {
+      "id": "OB-V-BAR-001",
+      "title": "Horizontal axial bar with end force",
+      "family": "bar",
+      "reference": {
+        "type": "closed-form",
+        "description": "Uniform prismatic bar fixed at one end and loaded axially at the other.",
+        "equations": [
+          "R_x = -P",
+          "delta = P L / (E A)",
+          "N = P"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "fixed"
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0,
+            "support": "free"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "nodal",
+            "nodeId": 2,
+            "fx": 100,
+            "fy": 0,
+            "mz": 0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].rx",
+          "target": "node",
+          "id": 1,
+          "field": "rx",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -100,
+          "actual": -100,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].ux",
+          "target": "node",
+          "id": 2,
+          "field": "ux",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 0.3,
+          "actual": 0.30000000000000004,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakAxial",
+          "target": "member",
+          "id": 1,
+          "field": "peakAxial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 100,
+          "actual": 100,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 0,
+          "actual": 0,
+          "absoluteTolerance": 1e-09,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 0
+        }
+      ],
+      "resource": "https://optimalbeam.com/2d-structural-analysis/"
+    },
+    {
+      "id": "OB-V-BEAM-001",
+      "title": "Cantilever with transverse tip force",
+      "family": "beam",
+      "reference": {
+        "type": "closed-form",
+        "description": "Prismatic cantilever with a vertical point force at the free end.",
+        "equations": [
+          "R_y = P",
+          "M_root = P L",
+          "delta_tip = P L^3 / (3 E I)"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "fixed"
+          },
+          {
+            "id": 2,
+            "x": 4,
+            "y": 0,
+            "support": "free"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "nodal",
+            "nodeId": 2,
+            "fx": 0,
+            "fy": -10,
+            "mz": 0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 10,
+          "actual": 9.999999999999993,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].rm",
+          "target": "node",
+          "id": 1,
+          "field": "rm",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 40,
+          "actual": 39.999999999999964,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].uy",
+          "target": "node",
+          "id": 2,
+          "field": "uy",
+          "unit": "mm",
+          "operator": "close",
+          "expected": -5.333333333333333,
+          "actual": -5.33333333333333,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 40,
+          "actual": 39.999999999999964,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 4.547473508864643e-16
+        }
+      ],
+      "resource": "https://optimalbeam.com/beam-calculator.php"
+    },
+    {
+      "id": "OB-V-BEAM-002",
+      "title": "Cantilever with applied tip moment",
+      "family": "beam",
+      "reference": {
+        "type": "closed-form",
+        "description": "Prismatic cantilever with a positive moment applied at the free end.",
+        "equations": [
+          "M_root = -M",
+          "theta_tip = M L / (E I)",
+          "delta_tip = M L^2 / (2 E I)"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "fixed"
+          },
+          {
+            "id": 2,
+            "x": 4,
+            "y": 0,
+            "support": "free"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "nodal",
+            "nodeId": 2,
+            "fx": 0,
+            "fy": 0,
+            "mz": 10
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].rm",
+          "target": "node",
+          "id": 1,
+          "field": "rm",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": -10,
+          "actual": -9.99999999999999,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].uy",
+          "target": "node",
+          "id": 2,
+          "field": "uy",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 2,
+          "actual": 1.9999999999999987,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].rz",
+          "target": "node",
+          "id": 2,
+          "field": "rz",
+          "unit": "rad",
+          "operator": "close",
+          "expected": 0.001,
+          "actual": 0.0009999999999999994,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 10,
+          "actual": 10,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakShear",
+          "target": "member",
+          "id": 1,
+          "field": "peakShear",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": 0,
+          "absoluteTolerance": 1e-09,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 5.456968210637573e-16
+        }
+      ],
+      "resource": "https://optimalbeam.com/beam-calculator.php"
+    },
+    {
+      "id": "OB-V-BEAM-003",
+      "title": "Simply supported beam with full uniform load",
+      "family": "beam",
+      "reference": {
+        "type": "closed-form",
+        "description": "Six metre simply supported prismatic beam with a ten kilonewton-per-metre uniform load.",
+        "equations": [
+          "R_A = R_B = w L / 2",
+          "V_max = w L / 2",
+          "M_max = w L^2 / 8",
+          "delta_max = 5 w L^4 / (384 E I)"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0,
+            "support": "rollerY"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "member-distributed",
+            "memberId": 1,
+            "start": 0,
+            "end": 6,
+            "qStart": -10,
+            "qEnd": -10,
+            "direction": "local-y"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 30,
+          "actual": 30,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].ry",
+          "target": "node",
+          "id": 2,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 30,
+          "actual": 29.999999999999996,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakShear",
+          "target": "member",
+          "id": 1,
+          "field": "peakShear",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 30,
+          "actual": 30,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 45,
+          "actual": 44.999999999999986,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "metric.maxDisplacement",
+          "target": "metric",
+          "field": "maxDisplacement",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 4.21875,
+          "actual": 4.21875,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].momentI",
+          "target": "member",
+          "id": 1,
+          "field": "momentI",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 0,
+          "actual": 1.0913936421275139e-14,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].momentJ",
+          "target": "member",
+          "id": 1,
+          "field": "momentJ",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 0,
+          "actual": 1.0913936421275139e-14,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 3.637978807091713e-16
+        }
+      ],
+      "resource": "https://optimalbeam.com/beam-calculator.php"
+    },
+    {
+      "id": "OB-V-BEAM-004",
+      "title": "Fixed-pinned beam with full uniform load",
+      "family": "beam",
+      "reference": {
+        "type": "closed-form",
+        "description": "Six metre prismatic member fixed at the start and rotationally released at the restrained finish.",
+        "equations": [
+          "R_A = 5 w L / 8",
+          "R_B = 3 w L / 8",
+          "|M_A| = w L^2 / 8",
+          "M_B = 0"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "fixed"
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0,
+            "support": "fixed"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "releases": {
+              "startRz": false,
+              "endRz": true
+            }
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "member-distributed",
+            "memberId": 1,
+            "start": 0,
+            "end": 6,
+            "qStart": -10,
+            "qEnd": -10,
+            "direction": "local-y"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 37.5,
+          "actual": 37.49999999999999,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].ry",
+          "target": "node",
+          "id": 2,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 22.5,
+          "actual": 22.5,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].momentI",
+          "target": "member",
+          "id": 1,
+          "field": "momentI",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 45,
+          "actual": 45,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].momentJ",
+          "target": "member",
+          "id": 1,
+          "field": "momentJ",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 0,
+          "actual": 0,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 0
+        }
+      ],
+      "resource": "https://optimalbeam.com/beam-calculator.php"
+    },
+    {
+      "id": "OB-V-XFORM-001",
+      "title": "Inclined simply supported member with global point load",
+      "family": "coordinate-transformation",
+      "reference": {
+        "type": "closed-form",
+        "description": "Three-four-five inclined member with a ten kilonewton global vertical point load at midspan.",
+        "equations": [
+          "R_Ay = R_By = P / 2",
+          "P_local,x = -P sin(theta) = -8 kN",
+          "P_local,y = -P cos(theta) = -6 kN",
+          "|N|max = 4 kN",
+          "|V|max = 3 kN",
+          "|M|max = |P_local,y| L / 4 = 7.5 kN m"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 4,
+            "support": "rollerY"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "member-point",
+            "memberId": 1,
+            "position": 2.5,
+            "fx": 0,
+            "fy": -10,
+            "coordinateSystem": "global"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].rx",
+          "target": "node",
+          "id": 1,
+          "field": "rx",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": 0,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 5,
+          "actual": 5,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].ry",
+          "target": "node",
+          "id": 2,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 5,
+          "actual": 5,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakAxial",
+          "target": "member",
+          "id": 1,
+          "field": "peakAxial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 4,
+          "actual": 4,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakShear",
+          "target": "member",
+          "id": 1,
+          "field": "peakShear",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 3,
+          "actual": 3,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 7.5,
+          "actual": 7.500000000000001,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].momentI",
+          "target": "member",
+          "id": 1,
+          "field": "momentI",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 0,
+          "actual": -9.094947017729283e-16,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].momentJ",
+          "target": "member",
+          "id": 1,
+          "field": "momentJ",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 0,
+          "actual": 9.094947017729283e-16,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 1.8189894035458566e-16
+        }
+      ],
+      "resource": "https://optimalbeam.com/2d-structural-analysis/"
+    },
+    {
+      "id": "OB-V-BEAM-005",
+      "title": "Simply supported beam with triangular distributed load",
+      "family": "beam",
+      "reference": {
+        "type": "closed-form",
+        "description": "Six metre simply supported beam with a triangular load increasing from zero to twelve kilonewtons per metre.",
+        "equations": [
+          "R_A = w_max L / 6 = 12 kN",
+          "R_B = w_max L / 3 = 24 kN",
+          "V(x) = 12 - x^2",
+          "x_Mmax = sqrt(12) = 3.464101615 m",
+          "M_max = 16 sqrt(3) = 27.712812921 kN m"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0,
+            "support": "rollerY"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "member-distributed",
+            "memberId": 1,
+            "start": 0,
+            "end": 6,
+            "qStart": 0,
+            "qEnd": -12,
+            "direction": "local-y"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 12,
+          "actual": 11.999999999999993,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].ry",
+          "target": "node",
+          "id": 2,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 24,
+          "actual": 24.000000000000007,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakShear",
+          "target": "member",
+          "id": 1,
+          "field": "peakShear",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 24,
+          "actual": 24.000000000000007,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 27.712812921102035,
+          "actual": 27.71281292110202,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMomentAt",
+          "target": "member",
+          "id": 1,
+          "field": "peakMomentAt",
+          "unit": "m",
+          "operator": "close",
+          "expected": 3.4641016151377544,
+          "actual": 3.464101615139901,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 2.165463575649829e-16
+        }
+      ],
+      "resource": "https://optimalbeam.com/beam-calculator.php"
+    },
+    {
+      "id": "OB-V-BEAM-006",
+      "title": "Simply supported beam with off-centre point load",
+      "family": "beam",
+      "reference": {
+        "type": "closed-form",
+        "description": "Six metre simply supported beam with a ten kilonewton point load two metres from the left support.",
+        "equations": [
+          "R_A = P b / L = 6.666666667 kN",
+          "R_B = P a / L = 3.333333333 kN",
+          "M_max = P a b / L = 13.333333333 kN m",
+          "x_delta,max = L - sqrt((L^2 - a^2) / 3) = 2.734013676 m",
+          "delta_max = 0.967699651 mm"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0,
+            "support": "rollerY"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "member-point",
+            "memberId": 1,
+            "position": 2,
+            "fx": 0,
+            "fy": -10,
+            "coordinateSystem": "local"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 6.666666666666667,
+          "actual": 6.666666666666667,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].ry",
+          "target": "node",
+          "id": 2,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 3.3333333333333335,
+          "actual": 3.3333333333333335,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 13.333333333333334,
+          "actual": 13.333333333333336,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMomentAt",
+          "target": "member",
+          "id": 1,
+          "field": "peakMomentAt",
+          "unit": "m",
+          "operator": "close",
+          "expected": 2,
+          "actual": 2,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].maxDisplacement",
+          "target": "member",
+          "id": 1,
+          "field": "maxDisplacement",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 0.9676996514698977,
+          "actual": 0.9676996514698972,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].maxDisplacementAt",
+          "target": "member",
+          "id": 1,
+          "field": "maxDisplacementAt",
+          "unit": "m",
+          "operator": "close",
+          "expected": 2.734013676289096,
+          "actual": 2.7340136762882956,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 2.0463630789890885e-16
+        }
+      ],
+      "resource": "https://optimalbeam.com/beam-calculator.php"
+    },
+    {
+      "id": "OB-V-BEAM-007",
+      "title": "Simply supported beam with partial uniform load",
+      "family": "beam",
+      "reference": {
+        "type": "closed-form",
+        "description": "Six metre simply supported beam with an eight kilonewton-per-metre load from x = 1 m to x = 4 m.",
+        "equations": [
+          "W = 24 kN at x = 2.5 m",
+          "R_A = 14 kN",
+          "R_B = 10 kN",
+          "V(x) = 14 - 8(x - 1) within the loaded interval",
+          "x_Mmax = 2.75 m",
+          "M_max = 26.25 kN m"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "pin"
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0,
+            "support": "rollerY"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "member-distributed",
+            "memberId": 1,
+            "start": 1,
+            "end": 4,
+            "qStart": -8,
+            "qEnd": -8,
+            "direction": "local-y"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 14,
+          "actual": 13.999999999999998,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].ry",
+          "target": "node",
+          "id": 2,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 10,
+          "actual": 10,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakShear",
+          "target": "member",
+          "id": 1,
+          "field": "peakShear",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 14,
+          "actual": 13.999999999999998,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 26.25,
+          "actual": 26.25,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMomentAt",
+          "target": "member",
+          "id": 1,
+          "field": "peakMomentAt",
+          "unit": "m",
+          "operator": "close",
+          "expected": 2.75,
+          "actual": 2.7500000000000444,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 1.0012785707591872e-16
+        }
+      ],
+      "resource": "https://optimalbeam.com/beam-calculator.php"
+    },
+    {
+      "id": "OB-V-BEAM-008",
+      "title": "Fixed-fixed beam with full uniform load",
+      "family": "beam",
+      "reference": {
+        "type": "closed-form",
+        "description": "Six metre fixed-fixed prismatic beam with a ten kilonewton-per-metre uniform load.",
+        "equations": [
+          "R_A = R_B = w L / 2 = 30 kN",
+          "|M_A| = |M_B| = w L^2 / 12 = 30 kN m",
+          "delta_max = w L^4 / (384 E I) = 0.84375 mm"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "fixed"
+          },
+          {
+            "id": 2,
+            "x": 6,
+            "y": 0,
+            "support": "fixed"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "member-distributed",
+            "memberId": 1,
+            "start": 0,
+            "end": 6,
+            "qStart": -10,
+            "qEnd": -10,
+            "direction": "local-y"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 30,
+          "actual": 29.999999999999996,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].ry",
+          "target": "node",
+          "id": 2,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 30,
+          "actual": 30,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].rm",
+          "target": "node",
+          "id": 1,
+          "field": "rm",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 30,
+          "actual": 29.999999999999996,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].rm",
+          "target": "node",
+          "id": 2,
+          "field": "rm",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": -30,
+          "actual": -29.999999999999996,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].maxDisplacement",
+          "target": "member",
+          "id": 1,
+          "field": "maxDisplacement",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 0.84375,
+          "actual": 0.84375,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].maxDisplacementAt",
+          "target": "member",
+          "id": 1,
+          "field": "maxDisplacementAt",
+          "unit": "m",
+          "operator": "close",
+          "expected": 3,
+          "actual": 3,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 30,
+          "actual": 30.00000000000003,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.stability",
+          "target": "diagnostics",
+          "field": "stability",
+          "operator": "equal",
+          "expected": "fully-restrained",
+          "actual": "fully-restrained"
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 0
+        }
+      ],
+      "resource": "https://optimalbeam.com/beam-calculator.php"
+    },
+    {
+      "id": "OB-V-BEAM-009",
+      "title": "Cantilever with full uniform load",
+      "family": "beam",
+      "reference": {
+        "type": "closed-form",
+        "description": "Four metre prismatic cantilever with a ten kilonewton-per-metre uniform load.",
+        "equations": [
+          "R_y = w L = 40 kN",
+          "M_root = w L^2 / 2 = 80 kN m",
+          "theta_tip = -w L^3 / (6 E I) = -0.002666666667 rad",
+          "delta_tip = -w L^4 / (8 E I) = -8 mm"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "fixed"
+          },
+          {
+            "id": 2,
+            "x": 4,
+            "y": 0,
+            "support": "free"
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "member-distributed",
+            "memberId": 1,
+            "start": 0,
+            "end": 4,
+            "qStart": -10,
+            "qEnd": -10,
+            "direction": "local-y"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 40,
+          "actual": 39.99999999999999,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].rm",
+          "target": "node",
+          "id": 1,
+          "field": "rm",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 80,
+          "actual": 79.99999999999996,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].uy",
+          "target": "node",
+          "id": 2,
+          "field": "uy",
+          "unit": "mm",
+          "operator": "close",
+          "expected": -8,
+          "actual": -7.999999999999995,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].rz",
+          "target": "node",
+          "id": 2,
+          "field": "rz",
+          "unit": "rad",
+          "operator": "close",
+          "expected": -0.0026666666666666666,
+          "actual": -0.0026666666666666644,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].maxDisplacement",
+          "target": "member",
+          "id": 1,
+          "field": "maxDisplacement",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 8,
+          "actual": 7.999999999999993,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].maxDisplacementAt",
+          "target": "member",
+          "id": 1,
+          "field": "maxDisplacementAt",
+          "unit": "m",
+          "operator": "close",
+          "expected": 4,
+          "actual": 4,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakShear",
+          "target": "member",
+          "id": 1,
+          "field": "peakShear",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 40,
+          "actual": 39.99999999999999,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[1].peakMoment",
+          "target": "member",
+          "id": 1,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 80,
+          "actual": 79.99999999999996,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 2.338700661701816e-16
+        }
+      ],
+      "resource": "https://optimalbeam.com/beam-calculator.php"
+    },
+    {
+      "id": "OB-V-TRUSS-001",
+      "title": "Four-panel Pratt truss under symmetric joint loading",
+      "family": "truss",
+      "reference": {
+        "type": "hand-calculation",
+        "description": "Statically determinate four-panel Pratt truss checked by whole-structure equilibrium, the method of joints, the method of sections and the unit-load method.",
+        "equations": [
+          "m + r = 2j: 13 + 3 = 2(8)",
+          "R_Ay = R_By = 3(16) / 2 = 24 kN",
+          "M7 = -24 / sin(45 degrees) = -33.941125497 kN",
+          "M9 = (24 - 16) / sin(45 degrees) = 11.313708499 kN",
+          "delta_N7 = sum(N_i n_i L_i / EA) = 0.655529004 mm downward"
+        ]
+      },
+      "model": {
+        "mode": "pin-ended",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "pin",
+            "restraints": {
+              "ux": true,
+              "uy": true,
+              "rz": false
+            }
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 4,
+            "x": 9,
+            "y": 0,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 5,
+            "x": 12,
+            "y": 0,
+            "support": "rollerY",
+            "restraints": {
+              "ux": false,
+              "uy": true,
+              "rz": false
+            }
+          },
+          {
+            "id": 6,
+            "x": 3,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 7,
+            "x": 6,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 8,
+            "x": 9,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 5,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 5,
+            "start": 6,
+            "end": 7,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 6,
+            "start": 7,
+            "end": 8,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 7,
+            "start": 1,
+            "end": 6,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 8,
+            "start": 6,
+            "end": 2,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 9,
+            "start": 6,
+            "end": 3,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 10,
+            "start": 7,
+            "end": 3,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 11,
+            "start": 8,
+            "end": 3,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 12,
+            "start": 8,
+            "end": 4,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 13,
+            "start": 8,
+            "end": 5,
+            "behavior": "pin-ended"
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "nodal",
+            "nodeId": 6,
+            "fx": 0,
+            "fy": -16,
+            "mz": 0
+          },
+          {
+            "id": "L2",
+            "type": "nodal",
+            "nodeId": 7,
+            "fx": 0,
+            "fy": -16,
+            "mz": 0
+          },
+          {
+            "id": "L3",
+            "type": "nodal",
+            "nodeId": 8,
+            "fx": 0,
+            "fy": -16,
+            "mz": 0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].rx",
+          "target": "node",
+          "id": 1,
+          "field": "rx",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": 2.9103830456733704e-14,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 24,
+          "actual": 24.00000000000002,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[5].ry",
+          "target": "node",
+          "id": 5,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 24,
+          "actual": 24.000000000000007,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[5].axial",
+          "target": "member",
+          "id": 5,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -32,
+          "actual": -32,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[7].axial",
+          "target": "member",
+          "id": 7,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -33.94112549695428,
+          "actual": -33.94112549695432,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[8].axial",
+          "target": "member",
+          "id": 8,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": 0,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[9].axial",
+          "target": "member",
+          "id": 9,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 11.313708498984761,
+          "actual": 11.313708498984765,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[12].axial",
+          "target": "member",
+          "id": 12,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": 0,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[7].uy",
+          "target": "node",
+          "id": 7,
+          "field": "uy",
+          "unit": "mm",
+          "operator": "close",
+          "expected": -0.6555290039756344,
+          "actual": -0.6555290039756344,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "metric.maxDisplacement",
+          "target": "metric",
+          "field": "maxDisplacement",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 0.6711589044729179,
+          "actual": 0.6711589044729179,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.stability",
+          "target": "diagnostics",
+          "field": "stability",
+          "operator": "equal",
+          "expected": "stable",
+          "actual": "stable"
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 2.9103830456733704e-11
+        }
+      ],
+      "resource": "https://optimalbeam.com/2d-structural-analysis/examples/pratt-truss-analysis/"
+    },
+    {
+      "id": "OB-V-TRUSS-002",
+      "title": "Four-panel Warren truss under symmetric joint loading",
+      "family": "truss",
+      "reference": {
+        "type": "hand-calculation",
+        "description": "Statically determinate four-panel Warren truss checked by whole-structure equilibrium, symmetry, the method of joints, the method of sections and the unit-load method.",
+        "equations": [
+          "m + r = 2j: 15 + 3 = 2(9)",
+          "R_Ay = R_By = 4(12) / 2 = 24 kN",
+          "M8 = -24 / sin(63.434949 degrees) = -26.832815730 kN",
+          "M10 = -(24 - 12) / sin(63.434949 degrees) = -13.416407865 kN",
+          "M11 = M12 = 0 kN by symmetry and vertical equilibrium at N3",
+          "delta_N3 = sum(N_i n_i L_i / EA) = 0.453246118 mm downward"
+        ]
+      },
+      "model": {
+        "mode": "pin-ended",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "pin",
+            "restraints": {
+              "ux": true,
+              "uy": true,
+              "rz": false
+            }
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 4,
+            "x": 9,
+            "y": 0,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 5,
+            "x": 12,
+            "y": 0,
+            "support": "rollerY",
+            "restraints": {
+              "ux": false,
+              "uy": true,
+              "rz": false
+            }
+          },
+          {
+            "id": 6,
+            "x": 1.5,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 7,
+            "x": 4.5,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 8,
+            "x": 7.5,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 9,
+            "x": 10.5,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 5,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 5,
+            "start": 6,
+            "end": 7,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 6,
+            "start": 7,
+            "end": 8,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 7,
+            "start": 8,
+            "end": 9,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 8,
+            "start": 1,
+            "end": 6,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 9,
+            "start": 6,
+            "end": 2,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 10,
+            "start": 2,
+            "end": 7,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 11,
+            "start": 7,
+            "end": 3,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 12,
+            "start": 3,
+            "end": 8,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 13,
+            "start": 8,
+            "end": 4,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 14,
+            "start": 4,
+            "end": 9,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 15,
+            "start": 9,
+            "end": 5,
+            "behavior": "pin-ended"
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "nodal",
+            "nodeId": 6,
+            "fx": 0,
+            "fy": -12,
+            "mz": 0
+          },
+          {
+            "id": "L2",
+            "type": "nodal",
+            "nodeId": 7,
+            "fx": 0,
+            "fy": -12,
+            "mz": 0
+          },
+          {
+            "id": "L3",
+            "type": "nodal",
+            "nodeId": 8,
+            "fx": 0,
+            "fy": -12,
+            "mz": 0
+          },
+          {
+            "id": "L4",
+            "type": "nodal",
+            "nodeId": 9,
+            "fx": 0,
+            "fy": -12,
+            "mz": 0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].rx",
+          "target": "node",
+          "id": 1,
+          "field": "rx",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": 7.275957614183426e-14,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 24,
+          "actual": 23.999999999999996,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[5].ry",
+          "target": "node",
+          "id": 5,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 24,
+          "actual": 23.99999999999996,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[2].axial",
+          "target": "member",
+          "id": 2,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 24,
+          "actual": 23.99999999999992,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[5].axial",
+          "target": "member",
+          "id": 5,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -18,
+          "actual": -17.99999999999997,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[8].axial",
+          "target": "member",
+          "id": 8,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -26.83281572999747,
+          "actual": -26.83281572999747,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[10].axial",
+          "target": "member",
+          "id": 10,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -13.416407864998764,
+          "actual": -13.416407864998764,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[11].axial",
+          "target": "member",
+          "id": 11,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": 5.820766091346741e-14,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[12].axial",
+          "target": "member",
+          "id": 12,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": -1.4551915228366852e-14,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[3].uy",
+          "target": "node",
+          "id": 3,
+          "field": "uy",
+          "unit": "mm",
+          "operator": "close",
+          "expected": -0.45324611797498043,
+          "actual": -0.45324611797498043,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "metric.maxDisplacement",
+          "target": "metric",
+          "field": "maxDisplacement",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 0.4659356645067963,
+          "actual": 0.4659356645067963,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.stability",
+          "target": "diagnostics",
+          "field": "stability",
+          "operator": "equal",
+          "expected": "stable",
+          "actual": "stable"
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 7.275957614183426e-11
+        }
+      ],
+      "resource": "https://optimalbeam.com/2d-structural-analysis/examples/warren-truss-analysis/"
+    },
+    {
+      "id": "OB-V-TRUSS-003",
+      "title": "Four-panel Howe truss under symmetric joint loading",
+      "family": "truss",
+      "reference": {
+        "type": "hand-calculation",
+        "description": "Statically determinate four-panel Howe truss checked by whole-structure equilibrium, the method of joints, the method of sections and the unit-load method.",
+        "equations": [
+          "m + r = 2j: 13 + 3 = 2(8)",
+          "R_Ay = R_By = 3(16) / 2 = 24 kN",
+          "M7 = -24 / sin(45 degrees) = -33.941125497 kN",
+          "M9 = -(24 - 16) / sin(45 degrees) = -11.313708499 kN",
+          "M10 = 0 kN by the zero-force member rule at N3",
+          "delta_N7 = sum(N_i n_i L_i / EA) = 0.631529004 mm downward"
+        ]
+      },
+      "model": {
+        "mode": "pin-ended",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "pin",
+            "restraints": {
+              "ux": true,
+              "uy": true,
+              "rz": false
+            }
+          },
+          {
+            "id": 2,
+            "x": 3,
+            "y": 0,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 0,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 4,
+            "x": 9,
+            "y": 0,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 5,
+            "x": 12,
+            "y": 0,
+            "support": "rollerY",
+            "restraints": {
+              "ux": false,
+              "uy": true,
+              "rz": false
+            }
+          },
+          {
+            "id": 6,
+            "x": 3,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 7,
+            "x": 6,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 8,
+            "x": 9,
+            "y": 3,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 5,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 5,
+            "start": 6,
+            "end": 7,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 6,
+            "start": 7,
+            "end": 8,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 7,
+            "start": 1,
+            "end": 6,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 8,
+            "start": 6,
+            "end": 2,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 9,
+            "start": 2,
+            "end": 7,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 10,
+            "start": 7,
+            "end": 3,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 11,
+            "start": 7,
+            "end": 4,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 12,
+            "start": 8,
+            "end": 4,
+            "behavior": "pin-ended"
+          },
+          {
+            "id": 13,
+            "start": 8,
+            "end": 5,
+            "behavior": "pin-ended"
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "nodal",
+            "nodeId": 6,
+            "fx": 0,
+            "fy": -16,
+            "mz": 0
+          },
+          {
+            "id": "L2",
+            "type": "nodal",
+            "nodeId": 7,
+            "fx": 0,
+            "fy": -16,
+            "mz": 0
+          },
+          {
+            "id": "L3",
+            "type": "nodal",
+            "nodeId": 8,
+            "fx": 0,
+            "fy": -16,
+            "mz": 0
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].rx",
+          "target": "node",
+          "id": 1,
+          "field": "rx",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": 5.093170329928398e-14,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 24,
+          "actual": 23.999999999999968,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[5].ry",
+          "target": "node",
+          "id": 5,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 24,
+          "actual": 23.99999999999995,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[2].axial",
+          "target": "member",
+          "id": 2,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 32,
+          "actual": 31.999999999999932,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[5].axial",
+          "target": "member",
+          "id": 5,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -24,
+          "actual": -23.999999999999943,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[7].axial",
+          "target": "member",
+          "id": 7,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -33.941125496954236,
+          "actual": -33.941125496954236,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[8].axial",
+          "target": "member",
+          "id": 8,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 8,
+          "actual": 7.999999999999971,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[9].axial",
+          "target": "member",
+          "id": 9,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -11.313708498984779,
+          "actual": -11.313708498984779,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[10].axial",
+          "target": "member",
+          "id": 10,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0,
+          "actual": 0,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[7].uy",
+          "target": "node",
+          "id": 7,
+          "field": "uy",
+          "unit": "mm",
+          "operator": "close",
+          "expected": -0.6315290039756334,
+          "actual": -0.6315290039756334,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "metric.maxDisplacement",
+          "target": "metric",
+          "field": "maxDisplacement",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 0.6534928330612783,
+          "actual": 0.6534928330612783,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.stability",
+          "target": "diagnostics",
+          "field": "stability",
+          "operator": "equal",
+          "expected": "stable",
+          "actual": "stable"
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 5.093170329928398e-11
+        }
+      ],
+      "resource": "https://optimalbeam.com/2d-structural-analysis/examples/howe-truss-analysis/"
+    },
+    {
+      "id": "OB-V-FRAME-001",
+      "title": "Fixed-base portal frame under roof and lateral loading",
+      "family": "frame",
+      "reference": {
+        "type": "direct-stiffness-and-equilibrium",
+        "description": "Six metre by four metre fixed-base portal frame checked using an independently assembled six-degree-of-freedom stiffness equation, member-force recovery and whole-frame equilibrium.",
+        "equations": [
+          "D_s = 3m + r - 3j = 3(3) + 6 - 3(4) = 3",
+          "[K_ff]{d_f} = {F_f}",
+          "sum(F_x) = 0: 0.742689154 - 12.742689154 + 12 = 0 kN",
+          "sum(F_y) = 0: 20.811337467 + 27.188662533 - 48 = 0 kN",
+          "u_2 = 1.289030548 mm and theta_2 = -0.000694027884 rad"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "fixed",
+            "restraints": {
+              "ux": true,
+              "uy": true,
+              "rz": true
+            }
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": 4,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 3,
+            "x": 6,
+            "y": 4,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 4,
+            "x": 6,
+            "y": 0,
+            "support": "fixed",
+            "restraints": {
+              "ux": true,
+              "uy": true,
+              "rz": true
+            }
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 5000,
+            "I": 200000000,
+            "behavior": "frame",
+            "releases": {
+              "startRz": false,
+              "endRz": false
+            }
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 5000,
+            "I": 200000000,
+            "behavior": "frame",
+            "releases": {
+              "startRz": false,
+              "endRz": false
+            }
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 5000,
+            "I": 200000000,
+            "behavior": "frame",
+            "releases": {
+              "startRz": false,
+              "endRz": false
+            }
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "nodal",
+            "nodeId": 3,
+            "fx": 12,
+            "fy": 0,
+            "mz": 0
+          },
+          {
+            "id": "L2",
+            "type": "member-distributed",
+            "memberId": 2,
+            "start": 0,
+            "end": 6,
+            "qStart": -8,
+            "qEnd": -8,
+            "direction": "local-y"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].rx",
+          "target": "node",
+          "id": 1,
+          "field": "rx",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 0.7426891536438179,
+          "actual": 0.7426891536438179,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 20.811337466784767,
+          "actual": 20.811337466784767,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].rm",
+          "target": "node",
+          "id": 1,
+          "field": "rm",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 5.45490053280053,
+          "actual": 5.454900532800529,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[4].rx",
+          "target": "node",
+          "id": 4,
+          "field": "rx",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -12.742689153643818,
+          "actual": -12.742689153643818,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[4].ry",
+          "target": "node",
+          "id": 4,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 27.188662533215236,
+          "actual": 27.188662533215236,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[4].rm",
+          "target": "node",
+          "id": 4,
+          "field": "rm",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 23.413124267908064,
+          "actual": 23.413124267908064,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].ux",
+          "target": "node",
+          "id": 2,
+          "field": "ux",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 1.2890305475317911,
+          "actual": 1.2890305475317911,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[2].rz",
+          "target": "node",
+          "id": 2,
+          "field": "rz",
+          "unit": "mrad",
+          "operator": "close",
+          "expected": -0.6940278840088167,
+          "actual": -0.6940278840088168,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[3].ux",
+          "target": "node",
+          "id": 3,
+          "field": "ux",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 1.2845744126099283,
+          "actual": 1.2845744126099283,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[2].peakShear",
+          "target": "member",
+          "id": 2,
+          "field": "peakShear",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 27.18866253321523,
+          "actual": 27.18866253321523,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[2].peakMoment",
+          "target": "member",
+          "id": 2,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 27.557632346667212,
+          "actual": 27.557632346667212,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[3].axial",
+          "target": "member",
+          "id": 3,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -27.188662533215236,
+          "actual": -27.188662533215236,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.stability",
+          "target": "diagnostics",
+          "field": "stability",
+          "operator": "equal",
+          "expected": "stable",
+          "actual": "stable"
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 2.6760998652635807e-16
+        }
+      ],
+      "resource": "https://optimalbeam.com/2d-structural-analysis/examples/portal-frame-analysis/"
+    },
+    {
+      "id": "OB-V-FRAME-002",
+      "title": "Fixed-base gable portal frame with inclined rafter loading",
+      "family": "frame",
+      "reference": {
+        "type": "direct-stiffness-and-equilibrium",
+        "description": "Eight metre fixed-base gable portal frame checked using an independently assembled nine-degree-of-freedom stiffness equation, transformed rafter load vectors, member-force recovery and whole-frame equilibrium.",
+        "equations": [
+          "D_s = 3m + r - 3j = 3(4) + 6 - 3(5) = 3",
+          "[K_ff]{d_f} = {F_f}",
+          "{p'_e} = {0, qL/2, qL^2/12, 0, qL/2, -qL^2/12}",
+          "sum(F_x) = 0: 5.197684844 - 5.197684844 + transformed rafter loads = 0 kN",
+          "sum(F_y) = 0: 18.549752026 + 13.450247974 - 32 = 0 kN"
+        ]
+      },
+      "model": {
+        "mode": "frame",
+        "material": {
+          "E": 200
+        },
+        "section": {
+          "A": 5000,
+          "I": 200000000
+        },
+        "nodes": [
+          {
+            "id": 1,
+            "x": 0,
+            "y": 0,
+            "support": "fixed",
+            "restraints": {
+              "ux": true,
+              "uy": true,
+              "rz": true
+            }
+          },
+          {
+            "id": 2,
+            "x": 0,
+            "y": 4,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 3,
+            "x": 4,
+            "y": 6,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 4,
+            "x": 8,
+            "y": 4,
+            "support": "free",
+            "restraints": {
+              "ux": false,
+              "uy": false,
+              "rz": false
+            }
+          },
+          {
+            "id": 5,
+            "x": 8,
+            "y": 0,
+            "support": "fixed",
+            "restraints": {
+              "ux": true,
+              "uy": true,
+              "rz": true
+            }
+          }
+        ],
+        "members": [
+          {
+            "id": 1,
+            "start": 1,
+            "end": 2,
+            "E": 200,
+            "A": 5000,
+            "I": 200000000,
+            "behavior": "frame",
+            "releases": {
+              "startRz": false,
+              "endRz": false
+            }
+          },
+          {
+            "id": 2,
+            "start": 2,
+            "end": 3,
+            "E": 200,
+            "A": 5000,
+            "I": 200000000,
+            "behavior": "frame",
+            "releases": {
+              "startRz": false,
+              "endRz": false
+            }
+          },
+          {
+            "id": 3,
+            "start": 3,
+            "end": 4,
+            "E": 200,
+            "A": 5000,
+            "I": 200000000,
+            "behavior": "frame",
+            "releases": {
+              "startRz": false,
+              "endRz": false
+            }
+          },
+          {
+            "id": 4,
+            "start": 4,
+            "end": 5,
+            "E": 200,
+            "A": 5000,
+            "I": 200000000,
+            "behavior": "frame",
+            "releases": {
+              "startRz": false,
+              "endRz": false
+            }
+          }
+        ],
+        "loads": [
+          {
+            "id": "L1",
+            "type": "nodal",
+            "nodeId": 3,
+            "fx": 0,
+            "fy": 0,
+            "mz": 18
+          },
+          {
+            "id": "L2",
+            "type": "member-distributed",
+            "memberId": 2,
+            "start": 0,
+            "end": 4.47213595499958,
+            "qStart": -4,
+            "qEnd": -4,
+            "direction": "local-y"
+          },
+          {
+            "id": "L3",
+            "type": "member-distributed",
+            "memberId": 3,
+            "start": 0,
+            "end": 4.47213595499958,
+            "qStart": -4,
+            "qEnd": -4,
+            "direction": "local-y"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "label": "node[1].rx",
+          "target": "node",
+          "id": 1,
+          "field": "rx",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 5.197684843803755,
+          "actual": 5.1976848438037555,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].ry",
+          "target": "node",
+          "id": 1,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 18.54975202642208,
+          "actual": 18.54975202642208,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[1].rm",
+          "target": "node",
+          "id": 1,
+          "field": "rm",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": -7.573912247440854,
+          "actual": -7.573912247440854,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[5].rx",
+          "target": "node",
+          "id": 5,
+          "field": "rx",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -5.197684843803772,
+          "actual": -5.197684843803772,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[5].ry",
+          "target": "node",
+          "id": 5,
+          "field": "ry",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 13.450247973577913,
+          "actual": 13.450247973577913,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[5].rm",
+          "target": "node",
+          "id": 5,
+          "field": "rm",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 9.971928458817633,
+          "actual": 9.971928458817633,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[3].ux",
+          "target": "node",
+          "id": 3,
+          "field": "ux",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 0.2290006982279838,
+          "actual": 0.2290006982279838,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[3].uy",
+          "target": "node",
+          "id": 3,
+          "field": "uy",
+          "unit": "mm",
+          "operator": "close",
+          "expected": -0.9191132397151451,
+          "actual": -0.9191132397151451,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "node[3].rz",
+          "target": "node",
+          "id": 3,
+          "field": "rz",
+          "unit": "mrad",
+          "operator": "close",
+          "expected": 0.3161878936213051,
+          "actual": 0.3161878936213051,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[2].peakShear",
+          "target": "member",
+          "id": 2,
+          "field": "peakShear",
+          "unit": "kN",
+          "operator": "close",
+          "expected": 14.266927271464589,
+          "actual": 14.266927271464589,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[2].peakMoment",
+          "target": "member",
+          "id": 2,
+          "field": "peakMoment",
+          "unit": "kN m",
+          "operator": "close",
+          "expected": 13.216827127774167,
+          "actual": 13.216827127774167,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "member[4].axial",
+          "target": "member",
+          "id": 4,
+          "field": "axial",
+          "unit": "kN",
+          "operator": "close",
+          "expected": -13.450247973577913,
+          "actual": -13.450247973577913,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "metric.maxDisplacement",
+          "target": "metric",
+          "field": "maxDisplacement",
+          "unit": "mm",
+          "operator": "close",
+          "expected": 1.1149982683551918,
+          "actual": 1.1149982683551918,
+          "absoluteTolerance": 1e-08,
+          "relativeTolerance": 1e-08
+        },
+        {
+          "label": "diagnostics.stability",
+          "target": "diagnostics",
+          "field": "stability",
+          "operator": "equal",
+          "expected": "stable",
+          "actual": "stable"
+        },
+        {
+          "label": "diagnostics.relativeResidual",
+          "target": "diagnostics",
+          "field": "relativeResidual",
+          "operator": "maximum",
+          "expected": 1e-10,
+          "actual": 1.3483255335774818e-15
+        }
+      ],
+      "resource": "https://optimalbeam.com/2d-structural-analysis/examples/gable-portal-frame-analysis/"
+    }
+  ]
+}

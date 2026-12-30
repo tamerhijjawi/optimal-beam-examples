@@ -1,0 +1,143 @@
+case_id,label,target,id,field,unit,operator,expected,actual,absoluteTolerance,relativeTolerance
+OB-V-BAR-001,node[1].rx,node,1,rx,kN,close,-100,-100,1e-08,1e-08
+OB-V-BAR-001,node[2].ux,node,2,ux,mm,close,0.3,0.30000000000000004,1e-08,1e-08
+OB-V-BAR-001,member[1].peakAxial,member,1,peakAxial,kN,close,100,100,1e-08,1e-08
+OB-V-BAR-001,member[1].peakMoment,member,1,peakMoment,kN m,close,0,0,1e-09,1e-08
+OB-V-BAR-001,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,0,,
+OB-V-BEAM-001,node[1].ry,node,1,ry,kN,close,10,9.999999999999993,1e-08,1e-08
+OB-V-BEAM-001,node[1].rm,node,1,rm,kN m,close,40,39.999999999999964,1e-08,1e-08
+OB-V-BEAM-001,node[2].uy,node,2,uy,mm,close,-5.333333333333333,-5.33333333333333,1e-08,1e-08
+OB-V-BEAM-001,member[1].peakMoment,member,1,peakMoment,kN m,close,40,39.999999999999964,1e-08,1e-08
+OB-V-BEAM-001,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,4.547473508864643e-16,,
+OB-V-BEAM-002,node[1].rm,node,1,rm,kN m,close,-10,-9.99999999999999,1e-08,1e-08
+OB-V-BEAM-002,node[2].uy,node,2,uy,mm,close,2,1.9999999999999987,1e-08,1e-08
+OB-V-BEAM-002,node[2].rz,node,2,rz,rad,close,0.001,0.0009999999999999994,1e-08,1e-08
+OB-V-BEAM-002,member[1].peakMoment,member,1,peakMoment,kN m,close,10,10,1e-08,1e-08
+OB-V-BEAM-002,member[1].peakShear,member,1,peakShear,kN,close,0,0,1e-09,1e-08
+OB-V-BEAM-002,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,5.456968210637573e-16,,
+OB-V-BEAM-003,node[1].ry,node,1,ry,kN,close,30,30,1e-08,1e-08
+OB-V-BEAM-003,node[2].ry,node,2,ry,kN,close,30,29.999999999999996,1e-08,1e-08
+OB-V-BEAM-003,member[1].peakShear,member,1,peakShear,kN,close,30,30,1e-08,1e-08
+OB-V-BEAM-003,member[1].peakMoment,member,1,peakMoment,kN m,close,45,44.999999999999986,1e-08,1e-08
+OB-V-BEAM-003,metric.maxDisplacement,metric,,maxDisplacement,mm,close,4.21875,4.21875,1e-08,1e-08
+OB-V-BEAM-003,member[1].momentI,member,1,momentI,kN m,close,0,1.0913936421275139e-14,1e-08,1e-08
+OB-V-BEAM-003,member[1].momentJ,member,1,momentJ,kN m,close,0,1.0913936421275139e-14,1e-08,1e-08
+OB-V-BEAM-003,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,3.637978807091713e-16,,
+OB-V-BEAM-004,node[1].ry,node,1,ry,kN,close,37.5,37.49999999999999,1e-08,1e-08
+OB-V-BEAM-004,node[2].ry,node,2,ry,kN,close,22.5,22.5,1e-08,1e-08
+OB-V-BEAM-004,member[1].momentI,member,1,momentI,kN m,close,45,45,1e-08,1e-08
+OB-V-BEAM-004,member[1].momentJ,member,1,momentJ,kN m,close,0,0,1e-08,1e-08
+OB-V-BEAM-004,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,0,,
+OB-V-XFORM-001,node[1].rx,node,1,rx,kN,close,0,0,1e-08,1e-08
+OB-V-XFORM-001,node[1].ry,node,1,ry,kN,close,5,5,1e-08,1e-08
+OB-V-XFORM-001,node[2].ry,node,2,ry,kN,close,5,5,1e-08,1e-08
+OB-V-XFORM-001,member[1].peakAxial,member,1,peakAxial,kN,close,4,4,1e-08,1e-08
+OB-V-XFORM-001,member[1].peakShear,member,1,peakShear,kN,close,3,3,1e-08,1e-08
+OB-V-XFORM-001,member[1].peakMoment,member,1,peakMoment,kN m,close,7.5,7.500000000000001,1e-08,1e-08
+OB-V-XFORM-001,member[1].momentI,member,1,momentI,kN m,close,0,-9.094947017729283e-16,1e-08,1e-08
+OB-V-XFORM-001,member[1].momentJ,member,1,momentJ,kN m,close,0,9.094947017729283e-16,1e-08,1e-08
+OB-V-XFORM-001,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,1.8189894035458566e-16,,
+OB-V-BEAM-005,node[1].ry,node,1,ry,kN,close,12,11.999999999999993,1e-08,1e-08
+OB-V-BEAM-005,node[2].ry,node,2,ry,kN,close,24,24.000000000000007,1e-08,1e-08
+OB-V-BEAM-005,member[1].peakShear,member,1,peakShear,kN,close,24,24.000000000000007,1e-08,1e-08
+OB-V-BEAM-005,member[1].peakMoment,member,1,peakMoment,kN m,close,27.712812921102035,27.71281292110202,1e-08,1e-08
+OB-V-BEAM-005,member[1].peakMomentAt,member,1,peakMomentAt,m,close,3.4641016151377544,3.464101615139901,1e-08,1e-08
+OB-V-BEAM-005,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,2.165463575649829e-16,,
+OB-V-BEAM-006,node[1].ry,node,1,ry,kN,close,6.666666666666667,6.666666666666667,1e-08,1e-08
+OB-V-BEAM-006,node[2].ry,node,2,ry,kN,close,3.3333333333333335,3.3333333333333335,1e-08,1e-08
+OB-V-BEAM-006,member[1].peakMoment,member,1,peakMoment,kN m,close,13.333333333333334,13.333333333333336,1e-08,1e-08
+OB-V-BEAM-006,member[1].peakMomentAt,member,1,peakMomentAt,m,close,2,2,1e-08,1e-08
+OB-V-BEAM-006,member[1].maxDisplacement,member,1,maxDisplacement,mm,close,0.9676996514698977,0.9676996514698972,1e-08,1e-08
+OB-V-BEAM-006,member[1].maxDisplacementAt,member,1,maxDisplacementAt,m,close,2.734013676289096,2.7340136762882956,1e-08,1e-08
+OB-V-BEAM-006,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,2.0463630789890885e-16,,
+OB-V-BEAM-007,node[1].ry,node,1,ry,kN,close,14,13.999999999999998,1e-08,1e-08
+OB-V-BEAM-007,node[2].ry,node,2,ry,kN,close,10,10,1e-08,1e-08
+OB-V-BEAM-007,member[1].peakShear,member,1,peakShear,kN,close,14,13.999999999999998,1e-08,1e-08
+OB-V-BEAM-007,member[1].peakMoment,member,1,peakMoment,kN m,close,26.25,26.25,1e-08,1e-08
+OB-V-BEAM-007,member[1].peakMomentAt,member,1,peakMomentAt,m,close,2.75,2.7500000000000444,1e-08,1e-08
+OB-V-BEAM-007,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,1.0012785707591872e-16,,
+OB-V-BEAM-008,node[1].ry,node,1,ry,kN,close,30,29.999999999999996,1e-08,1e-08
+OB-V-BEAM-008,node[2].ry,node,2,ry,kN,close,30,30,1e-08,1e-08
+OB-V-BEAM-008,node[1].rm,node,1,rm,kN m,close,30,29.999999999999996,1e-08,1e-08
+OB-V-BEAM-008,node[2].rm,node,2,rm,kN m,close,-30,-29.999999999999996,1e-08,1e-08
+OB-V-BEAM-008,member[1].maxDisplacement,member,1,maxDisplacement,mm,close,0.84375,0.84375,1e-08,1e-08
+OB-V-BEAM-008,member[1].maxDisplacementAt,member,1,maxDisplacementAt,m,close,3,3,1e-08,1e-08
+OB-V-BEAM-008,member[1].peakMoment,member,1,peakMoment,kN m,close,30,30.00000000000003,1e-08,1e-08
+OB-V-BEAM-008,diagnostics.stability,diagnostics,,stability,,equal,fully-restrained,fully-restrained,,
+OB-V-BEAM-008,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,0,,
+OB-V-BEAM-009,node[1].ry,node,1,ry,kN,close,40,39.99999999999999,1e-08,1e-08
+OB-V-BEAM-009,node[1].rm,node,1,rm,kN m,close,80,79.99999999999996,1e-08,1e-08
+OB-V-BEAM-009,node[2].uy,node,2,uy,mm,close,-8,-7.999999999999995,1e-08,1e-08
+OB-V-BEAM-009,node[2].rz,node,2,rz,rad,close,-0.0026666666666666666,-0.0026666666666666644,1e-08,1e-08
+OB-V-BEAM-009,member[1].maxDisplacement,member,1,maxDisplacement,mm,close,8,7.999999999999993,1e-08,1e-08
+OB-V-BEAM-009,member[1].maxDisplacementAt,member,1,maxDisplacementAt,m,close,4,4,1e-08,1e-08
+OB-V-BEAM-009,member[1].peakShear,member,1,peakShear,kN,close,40,39.99999999999999,1e-08,1e-08
+OB-V-BEAM-009,member[1].peakMoment,member,1,peakMoment,kN m,close,80,79.99999999999996,1e-08,1e-08
+OB-V-BEAM-009,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,2.338700661701816e-16,,
+OB-V-TRUSS-001,node[1].rx,node,1,rx,kN,close,0,2.9103830456733704e-14,1e-08,1e-08
+OB-V-TRUSS-001,node[1].ry,node,1,ry,kN,close,24,24.00000000000002,1e-08,1e-08
+OB-V-TRUSS-001,node[5].ry,node,5,ry,kN,close,24,24.000000000000007,1e-08,1e-08
+OB-V-TRUSS-001,member[5].axial,member,5,axial,kN,close,-32,-32,1e-08,1e-08
+OB-V-TRUSS-001,member[7].axial,member,7,axial,kN,close,-33.94112549695428,-33.94112549695432,1e-08,1e-08
+OB-V-TRUSS-001,member[8].axial,member,8,axial,kN,close,0,0,1e-08,1e-08
+OB-V-TRUSS-001,member[9].axial,member,9,axial,kN,close,11.313708498984761,11.313708498984765,1e-08,1e-08
+OB-V-TRUSS-001,member[12].axial,member,12,axial,kN,close,0,0,1e-08,1e-08
+OB-V-TRUSS-001,node[7].uy,node,7,uy,mm,close,-0.6555290039756344,-0.6555290039756344,1e-08,1e-08
+OB-V-TRUSS-001,metric.maxDisplacement,metric,,maxDisplacement,mm,close,0.6711589044729179,0.6711589044729179,1e-08,1e-08
+OB-V-TRUSS-001,diagnostics.stability,diagnostics,,stability,,equal,stable,stable,,
+OB-V-TRUSS-001,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,2.9103830456733704e-11,,
+OB-V-TRUSS-002,node[1].rx,node,1,rx,kN,close,0,7.275957614183426e-14,1e-08,1e-08
+OB-V-TRUSS-002,node[1].ry,node,1,ry,kN,close,24,23.999999999999996,1e-08,1e-08
+OB-V-TRUSS-002,node[5].ry,node,5,ry,kN,close,24,23.99999999999996,1e-08,1e-08
+OB-V-TRUSS-002,member[2].axial,member,2,axial,kN,close,24,23.99999999999992,1e-08,1e-08
+OB-V-TRUSS-002,member[5].axial,member,5,axial,kN,close,-18,-17.99999999999997,1e-08,1e-08
+OB-V-TRUSS-002,member[8].axial,member,8,axial,kN,close,-26.83281572999747,-26.83281572999747,1e-08,1e-08
+OB-V-TRUSS-002,member[10].axial,member,10,axial,kN,close,-13.416407864998764,-13.416407864998764,1e-08,1e-08
+OB-V-TRUSS-002,member[11].axial,member,11,axial,kN,close,0,5.820766091346741e-14,1e-08,1e-08
+OB-V-TRUSS-002,member[12].axial,member,12,axial,kN,close,0,-1.4551915228366852e-14,1e-08,1e-08
+OB-V-TRUSS-002,node[3].uy,node,3,uy,mm,close,-0.45324611797498043,-0.45324611797498043,1e-08,1e-08
+OB-V-TRUSS-002,metric.maxDisplacement,metric,,maxDisplacement,mm,close,0.4659356645067963,0.4659356645067963,1e-08,1e-08
+OB-V-TRUSS-002,diagnostics.stability,diagnostics,,stability,,equal,stable,stable,,
+OB-V-TRUSS-002,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,7.275957614183426e-11,,
+OB-V-TRUSS-003,node[1].rx,node,1,rx,kN,close,0,5.093170329928398e-14,1e-08,1e-08
+OB-V-TRUSS-003,node[1].ry,node,1,ry,kN,close,24,23.999999999999968,1e-08,1e-08
+OB-V-TRUSS-003,node[5].ry,node,5,ry,kN,close,24,23.99999999999995,1e-08,1e-08
+OB-V-TRUSS-003,member[2].axial,member,2,axial,kN,close,32,31.999999999999932,1e-08,1e-08
+OB-V-TRUSS-003,member[5].axial,member,5,axial,kN,close,-24,-23.999999999999943,1e-08,1e-08
+OB-V-TRUSS-003,member[7].axial,member,7,axial,kN,close,-33.941125496954236,-33.941125496954236,1e-08,1e-08
+OB-V-TRUSS-003,member[8].axial,member,8,axial,kN,close,8,7.999999999999971,1e-08,1e-08
+OB-V-TRUSS-003,member[9].axial,member,9,axial,kN,close,-11.313708498984779,-11.313708498984779,1e-08,1e-08
+OB-V-TRUSS-003,member[10].axial,member,10,axial,kN,close,0,0,1e-08,1e-08
+OB-V-TRUSS-003,node[7].uy,node,7,uy,mm,close,-0.6315290039756334,-0.6315290039756334,1e-08,1e-08
+OB-V-TRUSS-003,metric.maxDisplacement,metric,,maxDisplacement,mm,close,0.6534928330612783,0.6534928330612783,1e-08,1e-08
+OB-V-TRUSS-003,diagnostics.stability,diagnostics,,stability,,equal,stable,stable,,
+OB-V-TRUSS-003,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,5.093170329928398e-11,,
+OB-V-FRAME-001,node[1].rx,node,1,rx,kN,close,0.7426891536438179,0.7426891536438179,1e-08,1e-08
+OB-V-FRAME-001,node[1].ry,node,1,ry,kN,close,20.811337466784767,20.811337466784767,1e-08,1e-08
+OB-V-FRAME-001,node[1].rm,node,1,rm,kN m,close,5.45490053280053,5.454900532800529,1e-08,1e-08
+OB-V-FRAME-001,node[4].rx,node,4,rx,kN,close,-12.742689153643818,-12.742689153643818,1e-08,1e-08
+OB-V-FRAME-001,node[4].ry,node,4,ry,kN,close,27.188662533215236,27.188662533215236,1e-08,1e-08
+OB-V-FRAME-001,node[4].rm,node,4,rm,kN m,close,23.413124267908064,23.413124267908064,1e-08,1e-08
+OB-V-FRAME-001,node[2].ux,node,2,ux,mm,close,1.2890305475317911,1.2890305475317911,1e-08,1e-08
+OB-V-FRAME-001,node[2].rz,node,2,rz,mrad,close,-0.6940278840088167,-0.6940278840088168,1e-08,1e-08
+OB-V-FRAME-001,node[3].ux,node,3,ux,mm,close,1.2845744126099283,1.2845744126099283,1e-08,1e-08
+OB-V-FRAME-001,member[2].peakShear,member,2,peakShear,kN,close,27.18866253321523,27.18866253321523,1e-08,1e-08
+OB-V-FRAME-001,member[2].peakMoment,member,2,peakMoment,kN m,close,27.557632346667212,27.557632346667212,1e-08,1e-08
+OB-V-FRAME-001,member[3].axial,member,3,axial,kN,close,-27.188662533215236,-27.188662533215236,1e-08,1e-08
+OB-V-FRAME-001,diagnostics.stability,diagnostics,,stability,,equal,stable,stable,,
+OB-V-FRAME-001,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,2.6760998652635807e-16,,
+OB-V-FRAME-002,node[1].rx,node,1,rx,kN,close,5.197684843803755,5.1976848438037555,1e-08,1e-08
+OB-V-FRAME-002,node[1].ry,node,1,ry,kN,close,18.54975202642208,18.54975202642208,1e-08,1e-08
+OB-V-FRAME-002,node[1].rm,node,1,rm,kN m,close,-7.573912247440854,-7.573912247440854,1e-08,1e-08
+OB-V-FRAME-002,node[5].rx,node,5,rx,kN,close,-5.197684843803772,-5.197684843803772,1e-08,1e-08
+OB-V-FRAME-002,node[5].ry,node,5,ry,kN,close,13.450247973577913,13.450247973577913,1e-08,1e-08
+OB-V-FRAME-002,node[5].rm,node,5,rm,kN m,close,9.971928458817633,9.971928458817633,1e-08,1e-08
+OB-V-FRAME-002,node[3].ux,node,3,ux,mm,close,0.2290006982279838,0.2290006982279838,1e-08,1e-08
+OB-V-FRAME-002,node[3].uy,node,3,uy,mm,close,-0.9191132397151451,-0.9191132397151451,1e-08,1e-08
+OB-V-FRAME-002,node[3].rz,node,3,rz,mrad,close,0.3161878936213051,0.3161878936213051,1e-08,1e-08
+OB-V-FRAME-002,member[2].peakShear,member,2,peakShear,kN,close,14.266927271464589,14.266927271464589,1e-08,1e-08
+OB-V-FRAME-002,member[2].peakMoment,member,2,peakMoment,kN m,close,13.216827127774167,13.216827127774167,1e-08,1e-08
+OB-V-FRAME-002,member[4].axial,member,4,axial,kN,close,-13.450247973577913,-13.450247973577913,1e-08,1e-08
+OB-V-FRAME-002,metric.maxDisplacement,metric,,maxDisplacement,mm,close,1.1149982683551918,1.1149982683551918,1e-08,1e-08
+OB-V-FRAME-002,diagnostics.stability,diagnostics,,stability,,equal,stable,stable,,
+OB-V-FRAME-002,diagnostics.relativeResidual,diagnostics,,relativeResidual,,maximum,1e-10,1.3483255335774818e-15,,

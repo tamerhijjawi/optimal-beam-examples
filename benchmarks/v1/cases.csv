@@ -1,0 +1,17 @@
+case_id,title,family,method,nodes,members,loads,checks,resource
+OB-V-BAR-001,Horizontal axial bar with end force,bar,closed-form,2,1,1,5,https://optimalbeam.com/2d-structural-analysis/
+OB-V-BEAM-001,Cantilever with transverse tip force,beam,closed-form,2,1,1,5,https://optimalbeam.com/beam-calculator.php
+OB-V-BEAM-002,Cantilever with applied tip moment,beam,closed-form,2,1,1,6,https://optimalbeam.com/beam-calculator.php
+OB-V-BEAM-003,Simply supported beam with full uniform load,beam,closed-form,2,1,1,8,https://optimalbeam.com/beam-calculator.php
+OB-V-BEAM-004,Fixed-pinned beam with full uniform load,beam,closed-form,2,1,1,5,https://optimalbeam.com/beam-calculator.php
+OB-V-XFORM-001,Inclined simply supported member with global point load,coordinate-transformation,closed-form,2,1,1,9,https://optimalbeam.com/2d-structural-analysis/
+OB-V-BEAM-005,Simply supported beam with triangular distributed load,beam,closed-form,2,1,1,6,https://optimalbeam.com/beam-calculator.php
+OB-V-BEAM-006,Simply supported beam with off-centre point load,beam,closed-form,2,1,1,7,https://optimalbeam.com/beam-calculator.php
+OB-V-BEAM-007,Simply supported beam with partial uniform load,beam,closed-form,2,1,1,6,https://optimalbeam.com/beam-calculator.php
+OB-V-BEAM-008,Fixed-fixed beam with full uniform load,beam,closed-form,2,1,1,9,https://optimalbeam.com/beam-calculator.php
+OB-V-BEAM-009,Cantilever with full uniform load,beam,closed-form,2,1,1,9,https://optimalbeam.com/beam-calculator.php
+OB-V-TRUSS-001,Four-panel Pratt truss under symmetric joint loading,truss,hand-calculation,8,13,3,12,https://optimalbeam.com/2d-structural-analysis/examples/pratt-truss-analysis/
+OB-V-TRUSS-002,Four-panel Warren truss under symmetric joint loading,truss,hand-calculation,9,15,4,13,https://optimalbeam.com/2d-structural-analysis/examples/warren-truss-analysis/
+OB-V-TRUSS-003,Four-panel Howe truss under symmetric joint loading,truss,hand-calculation,8,13,3,13,https://optimalbeam.com/2d-structural-analysis/examples/howe-truss-analysis/
+OB-V-FRAME-001,Fixed-base portal frame under roof and lateral loading,frame,direct-stiffness-and-equilibrium,4,3,2,14,https://optimalbeam.com/2d-structural-analysis/examples/portal-frame-analysis/
+OB-V-FRAME-002,Fixed-base gable portal frame with inclined rafter loading,frame,direct-stiffness-and-equilibrium,5,4,3,15,https://optimalbeam.com/2d-structural-analysis/examples/gable-portal-frame-analysis/

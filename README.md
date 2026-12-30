@@ -4,6 +4,17 @@ How much does deflection change when you replace a W12×26 with a W12×30? Run t
 
 [API playground](https://optimalbeam.com/developers) · [MCP setup](https://optimalbeam.com/developers#mcp) · [Verification cases](https://optimalbeam.com/verification/)
 
+## Explore the structural benchmarks
+
+Run either notebook in Colab or download it for Jupyter with Python 3, NumPy and Matplotlib. Both include the plots and worked results. All calculations run offline by default.
+
+| Notebook | Experiment | Run |
+|---|---|---|
+| [Beam deflection](notebooks/beam-deflection.ipynb) | Increase the span by 20% at constant load per metre. Compare shear, moment and deflection, then optionally check the solution against the REST API. | [Open in Colab](https://colab.research.google.com/github/tamerhijjawi/optimal-beam-examples/blob/main/notebooks/beam-deflection.ipynb) |
+| [Pratt vs Howe](notebooks/pratt-vs-howe.ipynb) | Reverse the interior diagonals and solve for the axial forces, support reactions and displacement by virtual work. | [Open in Colab](https://colab.research.google.com/github/tamerhijjawi/optimal-beam-examples/blob/main/notebooks/pratt-vs-howe.ipynb) |
+
+The [benchmark dataset](benchmarks/v1/) includes 16 models and 142 checks in JSON and CSV. Cite [Zenodo DOI 10.5281/zenodo.25813979](https://doi.org/10.5281/zenodo.25813979) for version 1.0.0. The benchmark data and documentation use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The two notebooks use [Apache 2.0](notebooks/LICENSE).
+
 ## Run the beam comparison
 
 Download [beam.py](beam.py) and run it with Python 3.9 or newer. It uses the standard library and two free REST calculations. No API key or installation of a local solver is required.
