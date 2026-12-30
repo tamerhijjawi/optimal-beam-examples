@@ -1,0 +1,549 @@
+{
+  "info": {
+    "name": "Optimal Beam | Structural Engineering API",
+    "description": "Use the Postman Collection Runner to run each folder in order. No key is needed for this trial. A complete run uses five REST calculations. Use example data only. Result IDs expire and the returned website links can contain inputs. Keep both private.\n\nInspect the engineering status, assumptions and exclusions separately from HTTP success. Design results are preliminary and require qualified review.\n\n[API reference and usage limits](https://optimalbeam.com/developers) · [Verification cases](https://optimalbeam.com/verification/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "01  ·  Beam analysis",
+      "item": [
+        {
+          "name": "Analyze a beam",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"units\": \"imperial\",\n  \"length\": 20,\n  \"selfWeight\": \"excluded\",\n  \"supports\": [\n    {\n      \"type\": \"pinned\",\n      \"position\": 0\n    },\n    {\n      \"type\": \"roller\",\n      \"position\": 20\n    }\n  ],\n  \"distributedLoads\": [\n    {\n      \"start\": 0,\n      \"end\": 20,\n      \"startLoad\": 1,\n      \"endLoad\": 1\n    }\n  ],\n  \"sections\": [\n    {\n      \"start\": 0,\n      \"end\": 20,\n      \"elasticModulus\": 29000,\n      \"steelSection\": {\n        \"library\": \"aisc-v16\",\n        \"slug\": \"w12x26\"\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/analyze_beam",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "analyze_beam"
+              ]
+            },
+            "description": "A 20 ft simply supported W12×26 carries 1 kip/ft over the full span. Self-weight is excluded. Expect 10 kip upward at each support and a 50 kip·ft peak moment.\n\nRead reactions and diagrams with their units. maximumAbsolute retains its sign. A negative force reaction acts up. A negative deflection is downward. Each diagram returns peaks and up to 10 queryPositions, without a full curve. Resubmit model to make changes or use resultId with show_beam_results. Elastic analysis does not check capacity.\n\n[View this operation](https://optimalbeam.com/developers#analyze_beam) · [Open the web tool](https://optimalbeam.com/beam-calculator.php)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes diagrams\", () => pm.expect(data).to.have.property(\"diagrams\"));",
+                  "    pm.test(\"Analysis produced a result ID\", () => pm.expect(data.resultId).to.be.a(\"string\").and.not.empty);",
+                  "    if (data.resultId) pm.variables.set(\"obExampleResultId\", data.resultId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Retrieve beam results",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resultId\": \"{{obExampleResultId}}\",\n  \"diagram\": \"deflection\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/show_beam_results",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "show_beam_results"
+              ]
+            },
+            "description": "Run this folder in order in Collection Runner. The preceding request supplies the temporary result ID for the deflection diagram. Running this request by itself requires a fresh ID.\n\nFor an analysis, read diagrams and reactions. For a comparison, read comparison and analyses[]. Check availableDiagrams and unavailableDiagram before using the selected diagram.\n\n[View this operation](https://optimalbeam.com/developers#show_beam_results) · [Open the web tool](https://optimalbeam.com/beam-calculator.php)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes diagrams\", () => pm.expect(data).to.have.property(\"diagrams\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Compare beam responses",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": {\n    \"units\": \"imperial\",\n    \"length\": 20,\n    \"selfWeight\": \"excluded\",\n    \"supports\": [\n      {\n        \"type\": \"pinned\",\n        \"position\": 0\n      },\n      {\n        \"type\": \"roller\",\n        \"position\": 20\n      }\n    ],\n    \"distributedLoads\": [\n      {\n        \"start\": 0,\n        \"end\": 20,\n        \"startLoad\": 1,\n        \"endLoad\": 1\n      }\n    ],\n    \"sections\": [\n      {\n        \"start\": 0,\n        \"end\": 20,\n        \"elasticModulus\": 29000,\n        \"steelSection\": {\n          \"library\": \"aisc-v16\",\n          \"slug\": \"w12x26\"\n        }\n      }\n    ]\n  },\n  \"candidates\": [\n    {\n      \"library\": \"aisc-v16\",\n      \"slug\": \"w12x26\"\n    },\n    {\n      \"library\": \"aisc-v16\",\n      \"slug\": \"w12x30\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/compare_steel_sections",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "compare_steel_sections"
+              ]
+            },
+            "description": "Compare deflection of W12×26 and W12×30 under identical loads.\n\nRead candidates[].metrics, checks and status. preferredIds depends on criteria. A status of not_specified means no limits were supplied. Use resultId with show_beam_results for details. Load and self-weight assumptions stay fixed.\n\n[View this operation](https://optimalbeam.com/developers#compare_steel_sections) · [Open the web tool](https://optimalbeam.com/beam-calculator.php)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes candidates\", () => pm.expect(data).to.have.property(\"candidates\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02  ·  Steel section properties",
+      "item": [
+        {
+          "name": "Search steel sections",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"standard\": \"AISC\",\n  \"query\": \"W12x26\",\n  \"units\": \"imperial\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/search_steel_sections",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "search_steel_sections"
+              ]
+            },
+            "description": "Find the US AISC designation W12×26.\n\nRead sections and pagination.total. A valid search can return an empty list. Catalog values are available in both unit systems. Use libraryKey as library and keep the exact slug. Missing properties are null.\n\n[View this operation](https://optimalbeam.com/developers#search_steel_sections) · [Open the web tool](https://optimalbeam.com/steel-beam-sizes/)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes sections\", () => pm.expect(data).to.have.property(\"sections\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Get section properties",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"library\": \"aisc-v16\",\n  \"slug\": \"w12x26\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/get_steel_section",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "get_steel_section"
+              ]
+            },
+            "description": "Read metric and imperial properties for W12×26.\n\nRead section.imperial or section.metric and units. Catalog values are available in both unit systems. Use libraryKey as library and keep the exact slug. Missing properties are null.\n\n[View this operation](https://optimalbeam.com/developers#get_steel_section) · [Open the web tool](https://optimalbeam.com/steel-beam-sizes/aisc/w-shapes/w12x26/)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes section\", () => pm.expect(data).to.have.property(\"section\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Find similar sections",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"library\": \"aisc-v16\",\n  \"slug\": \"w12x26\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/find_steel_alternatives",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "find_steel_alternatives"
+              ]
+            },
+            "description": "Find similar shapes within AISC v16.\n\nEach item in alternatives includes a reason and a section. Similar geometry does not establish capacity.\n\n[View this operation](https://optimalbeam.com/developers#find_steel_alternatives) · [Open the web tool](https://optimalbeam.com/steel-beam-sizes/)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes alternatives\", () => pm.expect(data).to.have.property(\"alternatives\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Compare section properties",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sections\": [\n    {\n      \"library\": \"aisc-v16\",\n      \"slug\": \"w12x26\"\n    },\n    {\n      \"library\": \"aisc-v16\",\n      \"slug\": \"w12x30\"\n    }\n  ],\n  \"units\": \"imperial\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/show_steel_sections",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "show_steel_sections"
+              ]
+            },
+            "description": "Compare section properties before applying a load.\n\nUse sections for properties and comparison[].changesPercent for differences from baselineId. A missing value or zero denominator returns null.\n\n[View this operation](https://optimalbeam.com/developers#show_steel_sections) · [Open the web tool](https://optimalbeam.com/steel-beam-sizes/)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes sections\", () => pm.expect(data).to.have.property(\"sections\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03  ·  Preliminary steel design",
+      "item": [
+        {
+          "name": "Size a steel beam",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"units\": \"metric\",\n  \"library\": \"cisc-v12\",\n  \"family\": \"W\",\n  \"method\": \"LSD\",\n  \"grade\": \"345WM\",\n  \"condition\": \"simply-supported\",\n  \"span\": 8,\n  \"dead\": 12,\n  \"live\": 18,\n  \"bracing\": \"continuous\",\n  \"totalLimit\": 240,\n  \"liveLimit\": 360\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/size_steel_beam",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "size_steel_beam"
+              ]
+            },
+            "description": "Rank Canadian W shapes for an 8 m span with continuous restraint and unfactored loads of 12 kN/m dead and 18 kN/m live.\n\nRead counts and results. Pass a selected results[].section.slug to check_steel_beam with the same settings and without the sizing filters. A successful request can return a failed or unsupported check. Review assumed, scope and notChecked. Self-weight is automatic. Use unfactored loads.\n\n[View this operation](https://optimalbeam.com/developers#size_steel_beam) · [Open the web tool](https://optimalbeam.com/steel-beam-size-calculator)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes results\", () => pm.expect(data).to.have.property(\"results\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Check a steel section",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"units\": \"metric\",\n  \"library\": \"cisc-v12\",\n  \"family\": \"W\",\n  \"method\": \"LSD\",\n  \"grade\": \"345WM\",\n  \"condition\": \"simply-supported\",\n  \"span\": 8,\n  \"dead\": 12,\n  \"live\": 18,\n  \"bracing\": \"continuous\",\n  \"totalLimit\": 240,\n  \"liveLimit\": 360,\n  \"slug\": \"w460x60\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/check_steel_beam",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "check_steel_beam"
+              ]
+            },
+            "description": "Check W460×60 with the same 8 m span, loads and continuous restraint. Examine which check governs.\n\nRead results[0].status, governing and checks. Utilization is a ratio. Check supportsOnly when preview assumes continuous bracing. A successful request can return a failed or unsupported check. Review assumed, scope and notChecked. Self-weight is automatic. Use unfactored loads.\n\n[View this operation](https://optimalbeam.com/developers#check_steel_beam) · [Open the web tool](https://optimalbeam.com/beam-calculator.php?workspace=design)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes results\", () => pm.expect(data).to.have.property(\"results\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Find a span or load limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"units\": \"metric\",\n  \"library\": \"cisc-v12\",\n  \"family\": \"W\",\n  \"method\": \"LSD\",\n  \"grade\": \"345WM\",\n  \"condition\": \"simply-supported\",\n  \"span\": 8,\n  \"dead\": 12,\n  \"live\": 18,\n  \"bracing\": \"continuous\",\n  \"totalLimit\": 240,\n  \"liveLimit\": 360,\n  \"slug\": \"w460x60\",\n  \"goal\": \"span\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://mcp.optimalbeam.com/api/v1/steel_beam_capacity",
+              "protocol": "https",
+              "host": [
+                "mcp",
+                "optimalbeam",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "steel_beam_capacity"
+              ]
+            },
+            "description": "Find a preliminary span limit for W460×60 under the specified loads and assumptions.\n\nRead limit.value and limit.unit. A null value means no passing boundary was found. When capped is true the search reached its bound. A successful request can return a failed or unsupported check. Review assumed, scope and notChecked. Self-weight is automatic. Use unfactored loads.\n\n[View this operation](https://optimalbeam.com/developers#steel_beam_capacity) · [Open the web tool](https://optimalbeam.com/load-capacity-calculator)"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) {",
+                  "    const data = pm.response.json();",
+                  "    pm.test(\"Response includes limit\", () => pm.expect(data).to.have.property(\"limit\"));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ]
+}

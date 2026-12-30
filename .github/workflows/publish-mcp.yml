@@ -1,0 +1,70 @@
+name: Publish Optimal Beam to the MCP Registry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [server.json]
+
+permissions: {}
+
+jobs:
+  verify:
+    if: github.repository == 'tamerhijjawi/optimal-beam-examples' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Validate the hosted server and its advertised operations
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -e '.name == "io.github.tamerhijjawi/optimal-beam" and
+            .websiteUrl == "https://optimalbeam.com/developers" and
+            .remotes == [{"type":"streamable-http","url":"https://mcp.optimalbeam.com/agent/mcp"}]' server.json
+          curl -fsS --max-time 20 https://mcp.optimalbeam.com/health |
+            jq -e --arg version "$(jq -r .version server.json)" '.status == "ok" and .version == $version'
+          curl -fsS --max-time 30 https://mcp.optimalbeam.com/agent/mcp \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            -H 'MCP-Protocol-Version: 2025-06-18' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' > tools.json
+          jq -e --slurpfile collection Optimal-Beam.postman_collection.json \
+            '([.result.tools[].name] | sort) as $server |
+             ([$collection[0].item[].item[].request.url.path[-1]] | sort) as $examples |
+             ($examples | unique | length) == 10 and ($server == $examples)' tools.json
+      - name: Run the Python comparison against the live API
+        run: python3 beam.py
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.62
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify the official publisher release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION"
+          curl -fsSL -o "$archive" "$base/$archive"
+          curl -fsSL -o "$archive.sigstore.json" "$base/$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$archive"
+          tar xzf "$archive" mcp-publisher
+      - name: Publish server.json with a short-lived GitHub identity
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

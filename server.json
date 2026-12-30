@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tamerhijjawi/optimal-beam",
+  "title": "Optimal Beam",
+  "description": "Analyze beams, compare steel sections and run preliminary steel sizing and load capacity checks.",
+  "version": "0.3.3",
+  "websiteUrl": "https://optimalbeam.com/developers",
+  "icons": [
+    {
+      "src": "https://optimalbeam.com/images/favicon-32x32.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "32x32"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.optimalbeam.com/agent/mcp"
+    }
+  ]
+}
